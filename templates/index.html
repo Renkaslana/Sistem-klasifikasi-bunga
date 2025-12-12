@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌺 Flower Classification System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">
+                    <i class="fas fa-seedling"></i>
+                    Flower Classification System
+                </h1>
+                <p class="subtitle">Klasifikasi bunga menggunakan AI dengan metode input yang fleksibel</p>
+            </div>
+        </header>
+
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-button active" data-tab="upload">
+                    <i class="fas fa-upload"></i>
+                    <span>Upload File</span>
+                    <div class="tab-glow"></div>
+                </button>
+                <button class="tab-button" data-tab="camera">
+                    <i class="fas fa-camera"></i>
+                    <span>Kamera</span>
+                    <div class="tab-glow"></div>
+                </button>
+                <button class="tab-button" data-tab="search">
+                    <i class="fas fa-search"></i>
+                    <span>Cari Bunga</span>
+                    <div class="tab-glow"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Upload Tab -->
+        <div id="upload" class="tab-content active">
+            <div class="card upload-card">
+                <div class="card-header">
+                    <i class="fas fa-file-upload"></i>
+                    <h3>Upload Gambar Bunga</h3>
+                </div>
+                <div class="card-body">
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h4>Drop file here or click to upload</h4>
+                        <p>Supports: JPG, PNG, JPEG, BMP</p>
+                        <input type="file" id="singleFile" accept="image/*" class="file-input">
+                    </div>
+                    <button onclick="uploadSingleFile()" class="btn btn-primary btn-large">
+                        <i class="fas fa-robot"></i>
+                        Klasifikasi Gambar
+                    </button>
+                </div>
+            </div>
+
+            <div id="uploadResults" class="results-container"></div>
+        </div>
+
+        <!-- Camera Tab -->
+        <div id="camera" class="tab-content">
+            <div class="card camera-card">
+                <div class="card-header">
+                    <i class="fas fa-camera-retro"></i>
+                    <h3>Kamera Real-time</h3>
+                </div>
+                <div class="card-body">
+                    <div class="camera-container">
+                        <div class="camera-placeholder" id="cameraPlaceholder">
+                            <div class="placeholder-content">
+                                <i class="fas fa-camera placeholder-icon"></i>
+                                <h4>Kamera Siap</h4>
+                                <p>Klik "Start Kamera" untuk memulai klasifikasi real-time</p>
+                            </div>
+                        </div>
+                        <div class="video-wrapper">
+                            <video id="video" autoplay playsinline></video>
+                            <div class="camera-overlay">
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+                        <canvas id="canvas" style="display: none;"></canvas>
+                    </div>
+                    
+                    <div class="camera-controls">
+                        <button onclick="startCamera()" class="btn btn-success" id="startCamera">
+                            <i class="fas fa-play"></i>
+                            Start Kamera
+                        </button>
+                        <button onclick="captureImage()" class="btn btn-primary" id="captureBtn" disabled>
+                            <i class="fas fa-camera"></i>
+                            Capture & Analisis
+                        </button>
+                        <button onclick="stopCamera()" class="btn btn-danger" id="stopCamera" disabled>
+                            <i class="fas fa-stop"></i>
+                            Stop Kamera
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cameraResults" class="results-container"></div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="search" class="tab-content">
+            <div class="card search-card">
+                <div class="card-header">
+                    <i class="fas fa-search"></i>
+                    <h3>Cari Bunga dalam Database</h3>
+                </div>
+                <div class="card-body">
+                    <div class="search-container">
+                        <div class="search-input-group">
+                            <i class="fas fa-flower search-icon"></i>
+                            <input type="text" id="searchInput" placeholder="Masukkan nama bunga (contoh: rose, tulip, sunflower)...">
+                            <button onclick="searchFlowers()" class="btn btn-primary">
+                                <i class="fas fa-search"></i>
+                                Cari
+                            </button>
+                        </div>
+                    </div>
+                    <div class="search-suggestions">
+                        <span class="suggestion-title">Coba cari:</span>
+                        <button class="suggestion-tag" onclick="setSearchSuggestion('rose')">Rose</button>
+                        <button class="suggestion-tag" onclick="setSearchSuggestion('tulip')">Tulip</button>
+                        <button class="suggestion-tag" onclick="setSearchSuggestion('sunflower')">Sunflower</button>
+                        <button class="suggestion-tag" onclick="setSearchSuggestion('daisy')">Daisy</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="searchResults" class="results-container"></div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Memproses...</h3>
+            <p>Sedang menganalisis gambar</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
